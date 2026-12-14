@@ -46,5 +46,16 @@ namespace KladSim.ViewModels
                 OnPropertyChanged();
             }
         }
+
+        public bool IsOnConveyor
+        {
+            get => _crate.IsOnConveyor;
+            set
+            {
+                if (_crate.IsOnConveyor == value) return;
+                _crate.IsOnConveyor = value;
+                OnPropertyChanged();
+            }
+        }
     }
 }

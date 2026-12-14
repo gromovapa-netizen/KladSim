@@ -15,5 +15,6 @@ namespace KladSim.Models
         public double X { get; set; }
         public double Y { get; set; }
         public bool IsCarried { get; set; }
+        public bool IsOnConveyor { get; set; } = true;
     }
 }

@@ -253,7 +253,7 @@ namespace KladSim.ViewModels
             for (int i = Crates.Count - 1; i >= 0; i--)
             {
                 CrateViewModel crate = Crates[i];
-                if (crate.IsCarried) continue;
+                if (crate.IsCarried || !crate.IsOnConveyor) continue;
 
                 crate.X += 1;
                 if (crate.X > 700) Crates.RemoveAt(i);
@@ -345,6 +345,7 @@ namespace KladSim.ViewModels
             }
 
             crate.IsCarried = false;
+            crate.IsOnConveyor = false;
             crate.X = PlayerX;
             crate.Y = PlayerY;
             _carriedCrate = null;
