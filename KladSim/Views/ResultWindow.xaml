@@ -1,18 +1,45 @@
-﻿<Window x:Class="KladSim.Views.ResultWindow"
+<Window x:Class="KladSim.Views.ResultWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Результаты смены" Height="400" Width="500"
+        Title="Результаты смены" Height="460" Width="500"
         WindowStartupLocation="CenterScreen" Background="#1E1E1E"
         ResizeMode="NoResize">
 
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </Window.Resources>
+
     <StackPanel VerticalAlignment="Center" Margin="40">
-        <TextBlock x:Name="TxtTitle" Text="Смена окончена" Foreground="#F5A623" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+        <TextBlock Text="{Binding Title}" FontSize="32" FontWeight="Bold"
+                   HorizontalAlignment="Center" Margin="0,0,0,25">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Foreground" Value="IndianRed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsWin}" Value="True">
+                            <Setter Property="Foreground" Value="LightGreen"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
 
-        <TextBlock x:Name="TxtResult" Text="Ваш результат" Foreground="White" FontSize="20" HorizontalAlignment="Center" Margin="0,0,0,10"/>
-        <TextBlock x:Name="TxtScore" Text="0" Foreground="#FFD700" FontSize="40" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+        <TextBlock Text="{Binding ResultLabel}" Foreground="White" FontSize="20"
+                   HorizontalAlignment="Center" Margin="0,0,0,10"/>
+        <TextBlock Text="{Binding ScoreText}" Foreground="#FFD700" FontSize="40"
+                   FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+        <TextBlock Text="{Binding TotalMoneyText}" Foreground="White" FontSize="18"
+                   HorizontalAlignment="Center" Margin="0,0,0,15"/>
+        <TextBlock Text="{Binding LevelInfo}" Foreground="LightGray" FontSize="16"
+                   HorizontalAlignment="Center" Margin="0,0,0,25"/>
 
-        <TextBlock x:Name="TxtLevelInfo" Text="Достигнут уровень: 1" Foreground="LightGray" FontSize="16" HorizontalAlignment="Center" Margin="0,0,0,30"/>
-
-        <Button Content="Вернуться в меню" Height="50" FontSize="18" Background="#333" Foreground="#F5A623" Click="BackToMenu_Click"/>
+        <Button Content="Следующий уровень" Command="{Binding NextLevelCommand}"
+                Visibility="{Binding IsWin, Converter={StaticResource BooleanToVisibilityConverter}}"
+                Height="45" FontSize="18" Background="#F5A623" Foreground="Black" Margin="0,0,0,10"/>
+        <Button Content="Повторить" Command="{Binding RetryCommand}"
+                Visibility="{Binding IsLoss, Converter={StaticResource BooleanToVisibilityConverter}}"
+                Height="45" FontSize="18" Background="#F5A623" Foreground="Black" Margin="0,0,0,10"/>
+        <Button Content="Вернуться в меню" Command="{Binding BackToMenuCommand}"
+                Height="45" FontSize="18" Background="#333" Foreground="#F5A623"/>
     </StackPanel>
 </Window>
